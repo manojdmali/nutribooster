@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriBoost - Nutrition & Supplement Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .user-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .user-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .user-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .features li {
+            padding: 5px 0;
+            color: #555;
+        }
+        
+        .features li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .demo-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .demo-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .demo-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .demo-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .user-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 NutriBoost</h1>
+            <p>Comprehensive Nutrition & Supplement Platform for Healthcare Professionals and Consumers</p>
+        </div>
+        
+        <div class="user-types">
+            <div class="user-card" onclick="openModal('doctorModal')">
+                <h3><span class="icon">👨‍⚕️</span> Doctor Portal</h3>
+                <p>Manage patient nutrition profiles, prescribe supplements, and collaborate with dietitians.</p>
+                <ul class="features">
+                    <li>Patient nutrition management</li>
+                    <li>Supplement prescription</li>
+                    <li>Dietitian referrals</li>
+                    <li>Consultation tracking</li>
+                </ul>
+                <button class="btn">Access Doctor Portal</button>
+            </div>
+            
+            <div class="user-card" onclick="openModal('dietitianModal')">
+                <h3><span class="icon">🥗</span> Dietitian Portal</h3>
+                <p>Register your expertise, manage consultations, and provide nutrition guidance.</p>
+                <ul class="features">
+                    <li>Professional registration</li>
+                    <li>Consultation scheduling</li>
+                    <li>Hospital partnerships</li>
+                    <li>Patient guidance</li>
+                </ul>
+                <button class="btn">Access Dietitian Portal</button>
+            </div>
+            
+            <div class="user-card" onclick="openModal('patientModal')">
+                <h3><span class="icon">🏥</span> Patient Portal</h3>
+                <p>Track prescriptions, book consultations, and manage your nutrition journey.</p>
+                <ul class="features">
+                    <li>Prescription tracking</li>
+                    <li>Dietitian booking</li>
+                    <li>Order management</li>
+                    <li>Health monitoring</li>
+                </ul>
+                <button class="btn">Access Patient Portal</button>
+            </div>
+            
+            <div class="user-card" onclick="openModal('customerModal')">
+                <h3><span class="icon">💊</span> Direct Customer</h3>
+                <p>Create custom supplements, get AI recommendations, and book expert consultations.</p>
+                <ul class="features">
+                    <li>Custom supplement creator</li>
+                    <li>AI recommendations</li>
+                    <li>Expert consultations</li>
+                    <li>Self-service ordering</li>
+                </ul>
+                <button class="btn">Start Shopping</button>
+            </div>
+            
+            <div class="user-card" onclick="openModal('hospitalModal')">
+                <h3><span class="icon">🏥</span> Hospital Admin</h3>
+                <p>Manage institutional accounts, partnerships, and bulk orders.</p>
+                <ul class="features">
+                    <li>Account management</li>
+                    <li>Partnership oversight</li>
+                    <li>Bulk ordering</li>
+                    <li>Staff coordination</li>
+                </ul>
+                <button class="btn">Admin Dashboard</button>
+            </div>
+            
+            <div class="user-card" onclick="openModal('processingModal')">
+                <h3><span class="icon">🏭</span> Processing Center</h3>
+                <p>Manage production, quality control, and logistics operations.</p>
+                <ul class="features">
+                    <li>Order processing</li>
+                    <li>Production tracking</li>
+                    <li>Quality control</li>
+                    <li>Logistics management</li>
+                </ul>
+                <button class="btn">Production Dashboard</button>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🚀 Platform Capabilities</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h4>AI-Powered Recommendations</h4>
+                    <p>Smart supplement suggestions based on health data, goals, and medical history.</p>
+                </div>
+                <div class="demo-item">
+                    <h4>Custom Supplement Creator</h4>
+                    <p>Build personalized supplements with precise nutrient combinations and flavors.</p>
+                </div>
+                <div class="demo-item">
+                    <h4>Expert Consultations</h4>
+                    <p>Video/chat sessions with certified dietitians and nutrition specialists.</p>
+                </div>
+                <div class="demo-item">
+                    <h4>Hospital Integration</h4>
+                    <p>Seamless workflow integration with hospital systems and medical records.</p>
+                </div>
+                <div class="demo-item">
+                    <h4>Real-time Tracking</h4>
+                    <p>End-to-end order tracking from prescription to delivery.</p>
+                </div>
+                <div class="demo-item">
+                    <h4>Quality Assurance</h4>
+                    <p>Rigorous quality control and compliance with medical standards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Doctor Modal -->
+    <div id="doctorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('doctorModal')">&times;</span>
+            <h2>👨‍⚕️ Doctor Portal Demo</h2>
+            
+            <div class="form-group">
+                <label>Patient Search</label>
+                <input type="text" placeholder="Search patient by name or ID" id="patientSearch">
+            </div>
+            
+            <div class="form-group">
+                <label>Patient Health Profile</label>
+                <textarea placeholder="Age: 45, Weight: 70kg, Conditions: Diabetes Type 2, Hypertension, Allergies: None" rows="3"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Supplement Prescription</label>
+                <select>
+                    <option>Vitamin D3 + K2 Complex</option>
+                    <option>Omega-3 EPA/DHA</option>
+                    <option>Diabetic Support Formula</option>
+                    <option>Custom Blend</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Dosage Instructions</label>
+                <input type="text" placeholder="1 capsule daily with breakfast">
+            </div>
+            
+            <div class="form-group">
+                <label>Refer to Dietitian</label>
+                <select>
+                    <option>Dr. Sarah Johnson - Diabetes Specialist</option>
+                    <option>Dr. Mike Chen - Cardiac Nutrition</option>
+                    <option>Dr. Lisa Brown - Weight Management</option>
+                </select>
+            </div>
+            
+            <button class="btn" onclick="showAlert('Prescription sent successfully! Patient will receive notification.')">Send Prescription</button>
+        </div>
+    </div>
+    
+    <!-- Dietitian Modal -->
+    <div id="dietitianModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('dietitianModal')">&times;</span>
+            <h2>🥗 Dietitian Portal Demo</h2>
+            
+            <div class="form-group">
+                <label>Professional Credentials</label>
+                <input type="text" placeholder="Registered Dietitian Nutritionist (RDN)">
+            </div>
+            
+            <div class="form-group">
+                <label>Specializations</label>
+                <select multiple>
+                    <option>Diabetes Management</option>
+                    <option>Cardiac Nutrition</option>
+                    <option>Weight Management</option>
+                    <option>Sports Nutrition</option>
+                    <option>Pediatric Nutrition</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Consultation Availability</label>
+                <input type="text" placeholder="Mon-Fri 9AM-5PM, Sat 10AM-2PM">
+            </div>
+            
+            <div class="form-group">
+                <label>Hospital Affiliations</label>
+                <input type="text" placeholder="City General Hospital, Metro Medical Center">
+            </div>
+            
+            <div class="form-group">
+                <label>Consultation Rate</label>
+                <input type="text" placeholder="$75 per 30-minute session">
+            </div>
+            
+            <button class="btn" onclick="showAlert('Profile updated successfully! You are now available for consultations.')">Update Profile</button>
+        </div>
+    </div>
+    
+    <!-- Patient Modal -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('patientModal')">&times;</span>
+            <h2>🏥 Patient Portal Demo</h2>
+            
+            <div class="form-group">
+                <label>Current Prescriptions</label>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                    <p><strong>Vitamin D3 Complex</strong> - 1 daily (30 days remaining)</p>
+                    <p><strong>Omega-3 EPA/DHA</strong> - 2 daily (15 days remaining)</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Book Dietitian Consultation</label>
+                <select>
+                    <option>Dr. Sarah Johnson - Available Today 2PM</option>
+                    <option>Dr. Mike Chen - Available Tomorrow 10AM</option>
+                    <option>Dr. Lisa Brown - Available Friday 3PM</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Health Goals</label>
+                <textarea placeholder="Manage diabetes, lose 10 pounds, improve energy levels" rows="3"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Order Tracking</label>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                    <p><strong>Order #NB-2024-001</strong> - In Production (Est. delivery: 3 days)</p>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="showAlert('Consultation booked successfully! You will receive a confirmation email.')">Book Consultation</button>
+        </div>
+    </div>
+    
+    <!-- Customer Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('customerModal')">&times;</span>
+            <h2>💊 Custom Supplement Creator Demo</h2>
+            
+            <div class="form-group">
+                <label>Health Goals</label>
+                <select>
+                    <option>Weight Loss</option>
+                    <option>Muscle Building</option>
+                    <option>Energy Boost</option>
+                    <option>Immune Support</option>
+                    <option>Heart Health</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Age & Gender</label>
+                <input type="text" placeholder="35, Male">
+            </div>
+            
+            <div class="form-group">
+                <label>Activity Level</label>
+                <select>
+                    <option>Sedentary</option>
+                    <option>Lightly Active</option>
+                    <option>Moderately Active</option>
+                    <option>Very Active</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>AI Recommendation</label>
+                <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                    <p><strong>Recommended Formula:</strong></p>
+                    <p>• Vitamin D3: 2000 IU</p>
+                    <p>• Omega-3: 1000mg</p>
+                    <p>• Magnesium: 400mg</p>
+                    <p>• B-Complex: 100mg</p>
+                    <p><strong>Estimated Price:</strong> $29.99/month</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Flavor Preference</label>
+                <select>
+                    <option>Natural (Unflavored)</option>
+                    <option>Berry Blast</option>
+                    <option>Citrus Fresh</option>
+                    <option>Vanilla Cream</option>
+                </select>
+            </div>
+            
+            <button class="btn" onclick="showAlert('Custom supplement added to cart! Proceed to checkout or consult with an expert.')">Add to Cart</button>
+        </div>
+    </div>
+    
+    <!-- Hospital Modal -->
+    <div id="hospitalModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('hospitalModal')">&times;</span>
+            <h2>🏥 Hospital Admin Dashboard Demo</h2>
+            
+            <div class="form-group">
+                <label>Hospital Information</label>
+                <input type="text" placeholder="City General Hospital" readonly>
+            </div>
+            
+            <div class="form-group">
+                <label>Active Partnerships</label>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                    <p>• 12 Registered Dietitians</p>
+                    <p>• 45 Active Doctors</p>
+                    <p>• 230 Patient Accounts</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Monthly Orders Summary</label>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                    <p>• Total Orders: 156</p>
+                    <p>• Pending Approval: 8</p>
+                    <p>• Completed: 148</p>
+                    <p>• Total Value: $12,450</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Add New Staff Member</label>
+                <input type="text" placeholder="Enter doctor/dietitian email">
+            </div>
+            
+            <button class="btn" onclick="showAlert('Staff member invitation sent successfully!')">Send Invitation</button>
+        </div>
+    </div>
+    
+    <!-- Processing Modal -->
+    <div id="processingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('processingModal')">&times;</span>
+            <h2>🏭 Production Dashboard Demo</h2>
+            
+            <div class="form-group">
+                <label>Production Queue</label>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                    <p><strong>Order #NB-2024-001</strong> - Vitamin D3 Complex (50 units) - In Progress</p>
+                    <p><strong>Order #NB-2024-002</strong> - Custom Blend (25 units) - Quality Check</p>
+                    <p><strong>Order #NB-2024-003</strong> - Omega-3 Formula (100 units) - Ready to Ship</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Quality Control Status</label>
+                <select>
+                    <option>Passed - Ready for Packaging</option>
+                    <option>In Testing</option>
+                    <option>Failed - Requires Reprocessing</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Shipping Updates</label>
+                <textarea placeholder="Update tracking information and delivery status" rows="3"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Inventory Levels</label>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                    <p>• Vitamin D3: 85% stock</p>
+                    <p>• Omega-3: 92% stock</p>
+                    <p>• Magnesium: 67% stock (⚠️ Low)</p>
+                    <p>• B-Complex: 78% stock</p>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="showAlert('Production status updated successfully!')">Update Status</button>
+        </div>
+    </div>
+    
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function showAlert(message) {
+            alert(message);
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Simulate real-time updates
+        setInterval(() => {
+            const orderElements = document.querySelectorAll('[id*="Order"]');
+            // This would normally update with real data from the backend
+        }, 5000);
+    </script>
+</body>
+</html>
+
