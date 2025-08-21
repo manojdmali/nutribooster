@@ -7,12 +7,16 @@ from flask import Flask, send_from_directory
 from src.models.user import db
 from src.routes.user import user_bp
 from src.routes.nutriboost import nutriboost_bp
+from src.routes.food_delivery import food_delivery_bp
+from src.routes.reviews import reviews_bp
 
-app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), 'static'))
+app = Flask(__name__, static_folder=os.path.join(os.path.dirname(os.path.dirname(__file__)), 'frontend'))
 app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
 
 app.register_blueprint(user_bp, url_prefix='/api')
 app.register_blueprint(nutriboost_bp, url_prefix='/api')
+app.register_blueprint(food_delivery_bp, url_prefix='/api/food')
+app.register_blueprint(reviews_bp, url_prefix='/api/reviews')
 
 # uncomment if you need to use database
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
